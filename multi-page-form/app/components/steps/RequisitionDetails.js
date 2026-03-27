@@ -2,7 +2,7 @@
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { Box, Field, Input, NativeSelect, Stack } from "@chakra-ui/react";
+import { Field, Input, NativeSelect, Stack } from "@chakra-ui/react";
 import { requisitionSchema } from "../../schemas";
 import { useFormStore } from "../../store/formStore";
 
