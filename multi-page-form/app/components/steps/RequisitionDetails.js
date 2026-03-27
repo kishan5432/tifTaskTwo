@@ -4,10 +4,10 @@ import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { Box, Field, Input, NativeSelect, Stack } from "@chakra-ui/react";
 import { requisitionSchema } from "../../schemas";
-import { useFormContext } from "../../context/FormContext";
+import { useFormStore } from "../../store/formStore";
 
 export default function RequisitionDetails({ onNext }) {
-  const { formData, updateFormData } = useFormContext();
+  const { formData, updateFormData } = useFormStore();
   const { register, handleSubmit, watch, formState: { errors } } = useForm({
     resolver: yupResolver(requisitionSchema),
     defaultValues: {

@@ -1,6 +1,6 @@
 "use client";
 import { Box, Flex, Text, Button, HStack } from "@chakra-ui/react";
-import { useFormContext } from "../context/FormContext";
+import { useFormStore } from "../store/formStore";
 import RequisitionDetails from "./steps/RequisitionDetails";
 import JobDetails from "./steps/JobDetails";
 import InterviewSettings from "./steps/InterviewSettings";
@@ -11,7 +11,7 @@ const TABS = ["Requisition Details", "Job Details", "Interview Settings"];
 const STEPS = [RequisitionDetails, JobDetails, InterviewSettings];
 
 export default function MultiStepForm() {
-  const { currentStep, nextStep, prevStep } = useFormContext();
+  const { currentStep, nextStep, prevStep } = useFormStore();
   const StepComponent = STEPS[currentStep];
 
   return (

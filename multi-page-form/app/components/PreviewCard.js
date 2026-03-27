@@ -1,9 +1,9 @@
 "use client";
 import { Box, Text, Flex } from "@chakra-ui/react";
-import { useFormContext } from "../context/FormContext";
+import { useFormStore } from "../store/formStore";
 
 export default function PreviewCard() {
-  const { formData } = useFormContext();
+  const { formData } = useFormStore();
 
   return (
     <Box w="100%" maxW="380px" minW="280px">

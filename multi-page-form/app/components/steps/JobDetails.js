@@ -4,10 +4,10 @@ import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { Field, Input, Textarea, Stack } from "@chakra-ui/react";
 import { jobSchema } from "../../schemas";
-import { useFormContext } from "../../context/FormContext";
+import { useFormStore } from "../../store/formStore";
 
 export default function JobDetails({ onNext }) {
-  const { formData, updateFormData } = useFormContext();
+  const { formData, updateFormData } = useFormStore();
   const { register, handleSubmit, watch, formState: { errors } } = useForm({
     resolver: yupResolver(jobSchema),
     defaultValues: {

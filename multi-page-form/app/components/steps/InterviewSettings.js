@@ -4,10 +4,10 @@ import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { Field, Input, Stack } from "@chakra-ui/react";
 import { interviewSchema } from "../../schemas";
-import { useFormContext } from "../../context/FormContext";
+import { useFormStore } from "../../store/formStore";
 
 export default function InterviewSettings({ onNext }) {
-  const { formData, updateFormData, resetForm } = useFormContext();
+  const { formData, updateFormData, resetForm } = useFormStore();
   const { register, handleSubmit, watch, formState: { errors } } = useForm({
     resolver: yupResolver(interviewSchema),
     defaultValues: {
@@ -23,7 +23,7 @@ export default function InterviewSettings({ onNext }) {
   const onSubmit = (data) => {
     const finalData = { ...formData, ...data };
     console.log("Form submitted:", finalData);
-    alert("Form submitted! Check console for values.");
+    alert("Form submitted!");
     resetForm();
   };
 
